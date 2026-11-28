@@ -57,6 +57,7 @@ Same page as the roadmap, no new routing. A student sees the example next to the
 | Placement | Inside the expanded step card, below the existing details |
 | Collapsed row | A quiet row reading "Students who did this step (N)". Shown only when the step has case studies |
 | Multiple examples | Stacked as small collapsed items, one open at a time |
+| Card indicator | A quiet text label ("1 example" / "N examples") on the right side of the step card header, shown only when the step has approved case studies, in every status and in both open and closed states. Plain text, not clickable |
 | Item, collapsed | Stage tag ("Early," "Mid," or "Final") plus the project title. No student name or byline is shown anywhere |
 | Item, open (order) | 1. The hard part (leads). 2. What they built. 3. Their advice. 4. "See the finished project" link |
 | Lead with the hard part | The struggle is the most relatable for students who feel stuck or behind |

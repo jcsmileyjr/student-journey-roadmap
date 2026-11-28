@@ -152,6 +152,14 @@ function getCaseStudyTitle(caseStudy) {
   return "Student project";
 }
 
+// Quiet "1 example" / "N examples" text on the card header (plain text, not a button).
+// Uses getApprovedCaseStudies, the same count the "Students who did this step (N)" row uses.
+function buildExampleCountHtml(step) {
+  const exampleCount = getApprovedCaseStudies(step).length;
+  if (exampleCount === 0) return "";   // never "0 examples"
+  return '<span class="example-count">' + exampleCount + (exampleCount === 1 ? " example" : " examples") + "</span>";
+}
+
 function buildCaseStudiesHtml(step) {
   const approvedCaseStudies = getApprovedCaseStudies(step);
   if (approvedCaseStudies.length === 0) return "";   // no row, no empty label
@@ -258,7 +266,8 @@ function renderJourney() {
               '<span class="step-icon" aria-hidden="true">' + getStepIcon(step) + "</span>" +
               step.title + optionalTag + hereTag +
             "</span>" +
-            '<span class="chevron" aria-hidden="true"></span>' +
+            '<span class="card-end">' + buildExampleCountHtml(step) +
+              '<span class="chevron" aria-hidden="true"></span></span>' +
           "</button>" +
           '<div class="card-panel" id="' + panelId + '"' + (isOpen ? "" : " hidden") + ">" +
             "<dl>" + panelHtml + "</dl>" +

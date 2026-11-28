@@ -131,6 +131,16 @@ body {
 
 .card-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 
+/* right side of the header: quiet example count + chevron (same in every status and state) */
+.card-end { flex: 0 0 auto; display: flex; align-items: center; gap: 0.6rem; }
+.card-title { flex: 1; min-width: 0; }
+.example-count {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
 /* chevron drawn with borders, rotates when open */
 .chevron {
   flex: 0 0 auto;
