@@ -123,6 +123,77 @@ function startScrollReveal() {
 }
 
 // ------------------------------------------------------------
+// CASE STUDIES (past student work shown inside an expanded step card)
+// CONSENT GATE: only items with approved === true are ever counted or rendered.
+// Filtering happens first, so an unapproved item never reaches the page.
+// Navigation state (caseStudiesOpenStepId, expandedCaseStudyId) is in journey-data.js.
+// ------------------------------------------------------------
+const stageLabels = { early: "Early", mid: "Mid", final: "Final" };
+
+function getApprovedCaseStudies(step) {
+  return step.caseStudies.filter(function (caseStudy) {
+    return caseStudy.approved === true;
+  });
+}
+
+// A labeled paragraph, or "" when the text is null or empty (never a blank label).
+function buildCaseStudyField(label, text) {
+  if (!text) return "";
+  return '<p class="case-study-label">' + label + "</p><p>" + text + "</p>";
+}
+
+function buildCaseStudiesHtml(step) {
+  const approvedCaseStudies = getApprovedCaseStudies(step);
+  if (approvedCaseStudies.length === 0) return "";   // no row, no empty label
+
+  const rowIsOpen = step.id === caseStudiesOpenStepId;
+  const rowPanelId = "case-studies-" + step.id;
+
+  const itemsHtml = approvedCaseStudies.map(function (caseStudy) {
+    const itemIsOpen = caseStudy.id === expandedCaseStudyId;
+    const itemPanelId = "case-study-panel-" + caseStudy.id;
+
+    let itemBody = "";
+    itemBody += buildCaseStudyField("The hard part", caseStudy.hardPart);   // leads
+    itemBody += buildCaseStudyField("What they built", caseStudy.built);
+    itemBody += buildCaseStudyField("Their advice", caseStudy.advice);
+    if (caseStudy.link) {
+      itemBody += '<p><a class="case-study-link" href="' + caseStudy.link + '" ' +
+                  'target="_blank" rel="noopener noreferrer">See the finished project</a></p>';
+    }
+
+    return "<li>" +
+      '<button type="button" class="case-study-toggle" data-case-study-id="' + caseStudy.id + '" ' +
+              'aria-expanded="' + itemIsOpen + '" aria-controls="' + itemPanelId + '">' +
+        '<span class="case-study-stage">' + (stageLabels[caseStudy.stage] || "") + "</span>" +
+        '<span class="case-study-name">' + caseStudy.displayName + "</span>" +
+        '<span class="chevron" aria-hidden="true"></span>' +
+      "</button>" +
+      '<div class="case-study-panel" id="' + itemPanelId + '"' + (itemIsOpen ? "" : " hidden") + ">" +
+        itemBody +
+      "</div>" +
+    "</li>";
+  }).join("");
+
+  return '<div class="case-studies">' +
+    '<button type="button" class="case-studies-toggle" data-step-id="' + step.id + '" ' +
+            'aria-expanded="' + rowIsOpen + '" aria-controls="' + rowPanelId + '">' +
+      "<span>Students who did this step (" + approvedCaseStudies.length + ")</span>" +
+      '<span class="chevron" aria-hidden="true"></span>' +
+    "</button>" +
+    '<ul class="case-study-list" id="' + rowPanelId + '"' + (rowIsOpen ? "" : " hidden") + ">" +
+      itemsHtml +
+    "</ul>" +
+  "</div>";
+}
+
+// Navigation state for case studies resets whenever the open step card changes.
+function resetCaseStudyState() {
+  caseStudiesOpenStepId = null;
+  expandedCaseStudyId = null;
+}
+
+// ------------------------------------------------------------
 // PIECE 3: RENDER FUNCTION
 // Builds the whole timeline from the data + the two state variables.
 // Runs on page load AND after every click.
@@ -179,6 +250,7 @@ function renderJourney() {
           "</button>" +
           '<div class="card-panel" id="' + panelId + '"' + (isOpen ? "" : " hidden") + ">" +
             "<dl>" + panelHtml + "</dl>" +
+            buildCaseStudiesHtml(step) +
           "</div>" +
         "</div>" +
       "</li>";
@@ -317,10 +389,36 @@ timelineElement.addEventListener("keydown", function (event) {
 // Only NAVIGATION state changes here. currentStepId never does.
 // ------------------------------------------------------------
 timelineElement.addEventListener("click", function (event) {
+  // Case studies row: open/close the list for that step.
+  const rowButton = event.target.closest(".case-studies-toggle");
+  if (rowButton) {
+    const rowStepId = Number(rowButton.dataset.stepId);
+    caseStudiesOpenStepId = rowStepId === caseStudiesOpenStepId ? null : rowStepId;
+    expandedCaseStudyId = null;
+    renderJourney();
+    const newRowButton = timelineElement.querySelector('.case-studies-toggle[data-step-id="' + rowStepId + '"]');
+    if (newRowButton) newRowButton.focus();
+    return;
+  }
+
+  // Case study item: one open at a time.
+  const itemButton = event.target.closest(".case-study-toggle");
+  if (itemButton) {
+    const itemId = itemButton.dataset.caseStudyId;
+    expandedCaseStudyId = itemId === expandedCaseStudyId ? null : itemId;
+    renderJourney();
+    const newItemButton = Array.from(timelineElement.querySelectorAll(".case-study-toggle")).find(function (button) {
+      return button.dataset.caseStudyId === itemId;
+    });
+    if (newItemButton) newItemButton.focus();
+    return;
+  }
+
   const toggleButton = event.target.closest(".card-toggle");
   if (!toggleButton) return;
 
   const clickedStepId = Number(toggleButton.dataset.stepId);
+  resetCaseStudyState();   // a different card opened, or this one collapsed
   if (expandedStepId === ALL_OPEN) {
     expandedStepId = clickedStepId;   // from "all open", keep just the clicked card open
   } else {
@@ -353,6 +451,7 @@ function scrollToCurrentStep() {
 // ------------------------------------------------------------
 expandAllButton.addEventListener("click", function () {
   expandedStepId = expandedStepId === ALL_OPEN ? null : ALL_OPEN;
+  resetCaseStudyState();
   renderJourney();
 });
 
@@ -391,6 +490,7 @@ stepPicker.addEventListener("change", function () {
   const previousStepId = currentStepId;
   currentStepId = Number(stepPicker.value);
   expandedStepId = currentStepId;   // open the new "you are here" card
+  resetCaseStudyState();
   writeStepToUrl(currentStepId);
   renderJourney();
   scrollToCurrentStep();

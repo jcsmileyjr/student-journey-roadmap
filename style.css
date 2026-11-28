@@ -266,6 +266,73 @@ body {
 .substeps strong { color: var(--navy); }
 .substep-note { display: block; font-size: 0.9rem; }
 
+/* CASE STUDIES: lighter than the step cards so they don't compete */
+.case-studies { margin-top: 1rem; }
+.case-studies-toggle,
+.case-study-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--navy);
+  text-align: left;
+  cursor: pointer;
+  background: var(--chip-bg);
+  border: 1px solid var(--gray-line);
+  border-radius: 0.5rem;
+}
+.case-studies-toggle { justify-content: space-between; font-weight: 600; }
+.case-studies-toggle:hover,
+.case-study-toggle:hover { background: #DCE3EE; }
+.case-studies-toggle:focus-visible,
+.case-study-toggle:focus-visible,
+.case-study-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.case-studies-toggle .chevron,
+.case-study-toggle .chevron { margin-left: auto; width: 0.5rem; height: 0.5rem; }
+.case-studies-toggle[aria-expanded="true"] .chevron,
+.case-study-toggle[aria-expanded="true"] .chevron { transform: rotate(-135deg); }
+
+.case-study-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.case-study-list[hidden], .case-study-panel[hidden] { display: none; }
+.case-study-list li { margin-bottom: 0.4rem; }
+.case-study-toggle { background: var(--white); }
+.case-study-stage {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--navy);
+}
+.case-study-name { font-weight: 600; }
+.case-study-panel {
+  margin: 0.25rem 0 0;
+  padding: 0.5rem 0.8rem 0.6rem;
+  border-left: 3px solid var(--gray-line);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+.case-study-panel p { margin: 0 0 0.4rem; }
+.case-study-label {
+  margin: 0.4rem 0 0.1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+.case-study-link { color: var(--teal); font-weight: 600; text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .case-studies-toggle .chevron,
+  .case-study-toggle .chevron { transition: none; }
+}
+
 /* PHASE BLOCK: quiet, non-interactive */
 .phase-block {
   position: relative;
