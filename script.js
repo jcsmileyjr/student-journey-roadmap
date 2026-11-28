@@ -67,12 +67,19 @@ function getStepIcon(step) {
   return stepIcons[step.id] || phaseIcons[step.phase] || "";
 }
 
-// Brand phase decoration: a strip of color swatches (decorative placeholder)
-const brandSwatchStrip =
-  '<div class="swatches" aria-hidden="true">' +
-    '<span style="background:#0B2545"></span><span style="background:#137C8B"></span>' +
-    '<span style="background:#C9A227"></span><span style="background:#E8EDF4"></span>' +
-  "</div>";
+// Optional decoration per phase (presentation only, keyed by phase id).
+// The render loop just looks up phaseDecorations[phase.id]; no id checks there.
+const phaseDecorations = {
+  brand:
+    '<div class="swatches" aria-hidden="true">' +
+      '<span style="background:#0B2545"></span><span style="background:#137C8B"></span>' +
+      '<span style="background:#C9A227"></span><span style="background:#E8EDF4"></span>' +
+    "</div>"
+};
+
+// Header subtitle is built from the data, so the step count never goes stale.
+document.getElementById("journey-subtitle").textContent =
+  "24 weeks, " + journeySteps.length + " steps. Every step builds something you can show.";
 
 // Status is COMPUTED from progress state, never stored on the step.
 function getStatus(step) {
@@ -156,10 +163,6 @@ function renderJourney() {
       panelHtml += '<dt>Smaller milestones</dt><dd><ul class="substeps">' + subStepItems + "</ul></dd>";
     }
 
-    if (step.exampleWork !== null) {
-      panelHtml += '<dt>Example</dt><dd><a class="example-link" href="' + step.exampleWork + '">See an example</a></dd>';
-    }
-
     html +=
       '<li class="step step--' + status + revealClass + '">' +
         '<span class="marker" aria-hidden="true">' + markerSymbol + "</span>" +
@@ -192,9 +195,7 @@ function renderJourney() {
       if (phase.paths.length > 0) {
         html += '<p class="phase-label">Paths</p>' + buildChips(phase.paths, "chips--paths");
       }
-      if (phase.id === "brand") {
-        html += brandSwatchStrip;
-      }
+      html += phaseDecorations[phase.id] || "";
       html += "</li>";
     });
   });

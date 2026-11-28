@@ -266,10 +266,6 @@ body {
 .substeps strong { color: var(--navy); }
 .substep-note { display: block; font-size: 0.9rem; }
 
-/* example link */
-.example-link { color: var(--teal); font-weight: 600; text-decoration: underline; }
-.example-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-
 /* PHASE BLOCK: quiet, non-interactive */
 .phase-block {
   position: relative;
