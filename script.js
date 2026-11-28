@@ -142,6 +142,16 @@ function buildCaseStudyField(label, text) {
   return '<p class="case-study-label">' + label + "</p><p>" + text + "</p>";
 }
 
+// The title is the only label on a collapsed item (no student name is ever shown).
+// A missing or empty title falls back to "Student project" and warns in the console.
+function getCaseStudyTitle(caseStudy) {
+  if (typeof caseStudy.title === "string" && caseStudy.title.trim() !== "") {
+    return caseStudy.title;
+  }
+  console.warn("Case study is missing a title: " + caseStudy.id);
+  return "Student project";
+}
+
 function buildCaseStudiesHtml(step) {
   const approvedCaseStudies = getApprovedCaseStudies(step);
   if (approvedCaseStudies.length === 0) return "";   // no row, no empty label
@@ -165,8 +175,10 @@ function buildCaseStudiesHtml(step) {
     return "<li>" +
       '<button type="button" class="case-study-toggle" data-case-study-id="' + caseStudy.id + '" ' +
               'aria-expanded="' + itemIsOpen + '" aria-controls="' + itemPanelId + '">' +
-        '<span class="case-study-stage">' + (stageLabels[caseStudy.stage] || "") + "</span>" +
-        '<span class="case-study-name">' + caseStudy.displayName + "</span>" +
+        '<span class="case-study-heading">' +
+          '<span class="case-study-stage">' + (stageLabels[caseStudy.stage] || "") + "</span>" +
+          '<span class="case-study-title">' + getCaseStudyTitle(caseStudy) + "</span>" +
+        "</span>" +
         '<span class="chevron" aria-hidden="true"></span>' +
       "</button>" +
       '<div class="case-study-panel" id="' + itemPanelId + '"' + (itemIsOpen ? "" : " hidden") + ">" +

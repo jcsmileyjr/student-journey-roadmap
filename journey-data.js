@@ -35,7 +35,7 @@ let expandedCaseStudyId = null;
 //                         Empty array = render nothing (no row, no empty label).
 //                         Each item:
 //                           id           string   unique id
-//                           displayName  string   as the student approved, or "A past student"
+//                           title        string   REQUIRED. Short, plain description of the project. This is the main label on the collapsed item.
 //                           stage        string   "early" | "mid" | "final" (shown as a quiet tag)
 //                           built        string   what they made, plain language
 //                           hardPart     string|null  leads when open; null = skip the section
@@ -60,7 +60,7 @@ const journeySteps = [
       {
         // Cohort 6, Week 2. Not yet approved. hardPart and advice are not in the notes: ask him.
         id: "slides-cohort6-octopus",
-        displayName: "A past student",   // change to "Raymond M." only if he approves his name
+        title: "An octopus slide deck turned mini-documentary",
         stage: "early",
         built: "Turned a simple slide deck about octopuses into a mini-documentary, with water-themed audio, polished narration, and AI-assisted research. He also spent time teaching fellow students.",
         hardPart: null,                   // TODO: "What was the hardest part?"
@@ -193,7 +193,7 @@ const journeySteps = [
         // Not yet approved. hardPart and advice are not in the notes: ask her.
         // The app's name and link point to her even with an anonymous display name.
         id: "hackathon-cancan-calm-corner",
-        displayName: "A past student",   // change to "Candida C." only if she approves her name
+        title: "12 calming mini-apps, installable on a phone",
         stage: "mid",                     // based on step 11's place in the course; adjust if needed
         built: "Built a mental-wellness app during the AI hackathon with 12 anxiety-soothing mini-apps, from guided breathing to a 'Brain Gym' that turns anxious thoughts into kinder ones. She made it installable on a phone as a PWA, and her nieces and nephews are already using it.",
         hardPart: null,                   // TODO: "What was the hardest part?"
@@ -205,7 +205,7 @@ const journeySteps = [
         // Not yet approved. Try the quiz first: the roasts are generated live and unpredictable.
         // hardPart and advice are not in the notes: ask her.
         id: "hackathon-vibe-check-roast",
-        displayName: "A past student",   // your notes don't name her
+        title: "An AI quiz that roasts you",
         stage: "mid",                     // based on step 11's place in the course; adjust if needed
         built: "Built 'Vibe Check: The Roast Edition,' an AI-powered personality quiz that roasts you based on your answers to unhinged questions. It uses HTML, CSS, JavaScript, Supabase, and the Claude API. She taught herself how to add AI to the project, like a chatbot, and pull back dynamic responses, without it being taught in class.",
         hardPart: null,                   // TODO: "What was the hardest part of connecting the AI?"
@@ -285,7 +285,7 @@ const journeySteps = [
         // The hardPart is her own words, trimmed. The advice is drawn from her story, not a direct
         // quote: ask her to approve or reword it. Link not opened by me: check it loads.
         id: "capstone-cancan-gift-wrap",
-        displayName: "A past student",   // change to "Candida C." only if she approves
+        title: "A gift wrapping business site with inventory features",
         stage: "final",
         built: "A fully deployed multi-page business website for Cancan's Corner Gift Wrapping, built with HTML, CSS, JavaScript, Supabase, and GitHub Pages. It includes inventory features, client sections, dropdown menus, improved password protection, and organized resources.",
         hardPart: "I had lots of ideas for how it should look, but I had to learn to organize everything so it worked for users. I felt overwhelmed connecting pages, improving navigation, and keeping it from feeling cluttered. I slowed down and fixed one thing at a time, asked questions, took feedback from classmates and instructors, and used spreadsheets and color coding to think through the structure.",
@@ -298,7 +298,7 @@ const journeySteps = [
         // quiz's username: confirm whether it's the same student. The hardPart is her own words, trimmed.
         // The advice is drawn from her story: ask her to approve or reword it. Link not opened by me.
         id: "capstone-clear-desk-solutions",
-        displayName: "A past student",   // your notes don't name her
+        title: "A virtual assistant business site with discovery call booking",
         stage: "final",
         built: "A fully deployed multi-page website for Clear Desk Solutions, a virtual assistance business, built with HTML, CSS, JavaScript, Supabase, and GitHub Pages. It has a contact form and a discovery-call appointment setup that her clients use, connected to a database so she can keep track of them.",
         hardPart: "The navigation on mobile, and the hamburger menu, gave me a run. I explained to Claude what was happening and what I wanted to happen, and it helped me fix my code, but it took a few tries. After what felt like 20 failed attempts, I finally got it.",
