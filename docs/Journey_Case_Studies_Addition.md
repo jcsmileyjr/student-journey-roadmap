@@ -121,3 +121,60 @@ Consent confirmed: yes     Date: ____
 
 ## Short consent line (draft)
 "I'm choosing to let my instructor feature my project, as described above, as an example for future students on the course roadmap page. I can ask to have it taken down at any time."
+
+
+// Belongs under step 1 (Google Slides Presentation) in journey-data.js.
+// Do not publish until consent is confirmed (see below).
+{
+  id: "slides-cohort6-octopus",
+  displayName: "A past student",   // change to "Raymond M." only if he approves his name
+  stage: "early",                   // made in Week 2 of the course
+  built: "Turned a simple slide deck about octopuses into a mini-documentary, with water-themed audio, polished narration, and AI-assisted research. He also spent time teaching fellow students.",
+  hardPart: null,                   // TODO: ask him. Not in the notes.
+  advice: null,                     // TODO: ask him. Not in the notes.
+  link: "https://docs.google.com/videos/d/1TcxXS0WE_pwkM0o5F8KbCM1KLZqFpPmnjUYvFI7VsDw/play"
+}
+// Belongs under step 9 (AI Hackathon Project) in journey-data.js.
+// Do not publish until consent is confirmed.
+{
+  id: "hackathon-cancan-calm-corner",
+  displayName: "A past student",   // change to "Candida C." only if she approves her name
+  stage: "mid",                     // based on step 9's place in the course; adjust if needed
+  built: "Built a mental-wellness app during the AI hackathon with 12 anxiety-soothing mini-apps, from guided breathing to a 'Brain Gym' that turns anxious thoughts into kinder ones. She made it installable on a phone as a PWA, and her nieces and nephews are already using it.",
+  hardPart: null,                   // TODO: ask her. Not in the notes.
+  advice: null,                     // TODO: ask her. Not in the notes.
+  link: "https://c34139087-cancan.github.io/Cancan-s-Calm-Corner/"
+}
+// Belongs under step 9 (AI Hackathon Project) in journey-data.js.
+// Do not publish until consent is confirmed.
+{
+  id: "hackathon-vibe-check-roast",
+  displayName: "A past student",   // your notes don't name her, so keep this unless she approves a name
+  stage: "mid",                     // based on step 9's place in the course; adjust if needed
+  built: "Built 'Vibe Check: The Roast Edition,' an AI-powered personality quiz that roasts you based on your answers to unhinged questions. It uses HTML, CSS, JavaScript, Supabase, and the Claude API. She taught herself how to add AI to the project, like a chatbot, and pull back dynamic responses, without it being taught in class.",
+  hardPart: null,                   // TODO: ask her. Not in the notes.
+  advice: null,                     // TODO: ask her. Not in the notes.
+  link: "https://paigebrown24.github.io/vibe-check-roast-edition/"
+}
+// Belongs under step 13 (Capstone: Polish Your Website) in journey-data.js.
+// Do not publish until consent is confirmed and she approves the wording.
+{
+  id: "capstone-cancan-gift-wrap",
+  displayName: "Candida C.",       // her full name is on the site title; confirm she approves this
+  stage: "final",
+  built: "A fully deployed multi-page business website for Cancan's Corner Gift Wrapping, built with HTML, CSS, JavaScript, Supabase, and GitHub Pages. It includes inventory features, client sections, dropdown menus, improved password protection, and organized resources.",
+  hardPart: "I had lots of ideas for how it should look, but I had to learn to organize everything so it worked for users. I felt overwhelmed connecting pages, improving navigation, and keeping it from feeling cluttered. I slowed down and fixed one thing at a time, asked questions, took feedback from classmates and instructors, and used spreadsheets and color coding to think through the structure.",
+  advice: "Slow down and improve one thing at a time. Ask questions, accept feedback, and trust patience and small, steady progress.",
+  link: "https://c34139087-cancan.github.io/gift-wrap-website/index.html"
+}
+// Belongs under step 13 (Capstone: Polish Your Website) in journey-data.js.
+// Do not publish until consent is confirmed and she approves the wording.
+{
+  id: "capstone-clear-desk-solutions",
+  displayName: "A past student",   // your notes don't name her; change only if she approves a name
+  stage: "final",
+  built: "A fully deployed multi-page website for Clear Desk Solutions, a virtual assistance business, built with HTML, CSS, JavaScript, Supabase, and GitHub Pages. It has a contact form and a discovery-call appointment setup that her clients use, connected to a database so she can keep track of them.",
+  hardPart: "The navigation on mobile, and the hamburger menu, gave me a run. I explained to Claude what was happening and what I wanted to happen, and it helped me fix my code, but it took a few tries. After what felt like 20 failed attempts, I finally got it.",
+  advice: "Explain clearly what's happening and what you want to happen, and keep trying. It can take many attempts.",
+  link: "https://paigebrown24.github.io/clear-desk-solutions/index.html"
+}
