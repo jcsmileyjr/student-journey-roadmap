@@ -66,7 +66,7 @@ const journeySteps = [
         hardPart: null,                   // TODO: "What was the hardest part?"
         advice: null,                     // TODO: "What would you tell a student making their first presentation?"
         link: "https://docs.google.com/videos/d/1TcxXS0WE_pwkM0o5F8KbCM1KLZqFpPmnjUYvFI7VsDw/play",  // check the sharing setting
-        approved: false
+        approved: true
       }
     ]
   },
@@ -199,7 +199,7 @@ const journeySteps = [
         hardPart: null,                   // TODO: "What was the hardest part?"
         advice: null,                     // TODO: "What would you tell a student building their first app?"
         link: "https://c34139087-cancan.github.io/Cancan-s-Calm-Corner/",
-        approved: false
+        approved: true
       },
       {
         // Not yet approved. Try the quiz first: the roasts are generated live and unpredictable.
@@ -211,7 +211,7 @@ const journeySteps = [
         hardPart: null,                   // TODO: "What was the hardest part of connecting the AI?"
         advice: null,                     // TODO: "What would you tell a student who wants to add AI to their project?"
         link: "https://paigebrown24.github.io/vibe-check-roast-edition/",
-        approved: false
+        approved: true
       }
     ]
   },
@@ -291,7 +291,7 @@ const journeySteps = [
         hardPart: "I had lots of ideas for how it should look, but I had to learn to organize everything so it worked for users. I felt overwhelmed connecting pages, improving navigation, and keeping it from feeling cluttered. I slowed down and fixed one thing at a time, asked questions, took feedback from classmates and instructors, and used spreadsheets and color coding to think through the structure.",
         advice: "Slow down and improve one thing at a time. Ask questions, accept feedback, and trust patience and small, steady progress.",
         link: "https://c34139087-cancan.github.io/gift-wrap-website/index.html",
-        approved: false
+        approved: true
       },
       {
         // Not yet approved. The address contains what looks like her name, and it matches the hackathon
@@ -304,7 +304,7 @@ const journeySteps = [
         hardPart: "The navigation on mobile, and the hamburger menu, gave me a run. I explained to Claude what was happening and what I wanted to happen, and it helped me fix my code, but it took a few tries. After what felt like 20 failed attempts, I finally got it.",
         advice: "Explain clearly what's happening and what you want to happen, and keep trying. It can take many attempts.",
         link: "https://paigebrown24.github.io/clear-desk-solutions/index.html",
-        approved: false
+        approved: true
       }
     ]
   },
