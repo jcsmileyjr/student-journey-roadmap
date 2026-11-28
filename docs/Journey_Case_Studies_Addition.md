@@ -1,6 +1,6 @@
 # Journey Roadmap Addition: Student Case Studies
 
-_Status: planned, not started. Deferred from v1 of the roadmap page. Build after the first version is live and at least a few students have agreed to be featured._
+_Status: UI design decided (2026-11-28), not yet built. Deferred from v1 of the roadmap page. Build after the first version is live and at least a few students have agreed to be featured. Candidate entries have been drafted; consent and each student's review of the wording are still pending._
 
 ## Summary
 Attach short case studies of past student work to selected steps of the "Your Journey" roadmap page, for example linking the AI hackathon step to past hackathon projects. Each case study is a few lines, not a full write-up: what the student built, where they started, what was hard, and what they'd tell a student at that step.
@@ -29,7 +29,7 @@ Highest value: step 8 (multi-page site with a validated form), step 9 (AI hackat
 
 ## How it fits the current design
 - The roadmap data file already has an `exampleWork` field on each step, currently `null`. It would grow into a `caseStudies` array (empty by default).
-- Inside an expanded card, show a "Past student work" section only when the array has items. Never show an empty label, the same rule as the roles section.
+- Inside an expanded card, show a collapsed "Students who did this step" row only when the array has items (see "UI design" below). Never show an empty label, the same rule as the roles section.
 - Each item shows the short fields from the template below, plus a link to the finished project (not the code).
 - When built, update the Journey build prompt: replace the `exampleWork` rule with the `caseStudies` rule, and add acceptance checks for it.
 
@@ -49,6 +49,39 @@ caseStudies: [
 ]
 ```
 
+## UI design (decided 2026-11-28)
+Same page as the roadmap, no new routing. A student sees the example next to the step they're working on, which is when it helps most. A separate gallery page is a possible later addition if the library grows past three or four examples per step.
+
+| Decision | Choice |
+|---|---|
+| Placement | Inside the expanded step card, below the existing details |
+| Collapsed row | A quiet row reading "Students who did this step (N)". Shown only when the step has case studies |
+| Multiple examples | Stacked as small collapsed items, one open at a time |
+| Item, collapsed | Stage label ("Early," "Mid," or "Final") and display name |
+| Item, open (order) | 1. The hard part (leads). 2. What they built. 3. Their advice. 4. "See the finished project" link |
+| Lead with the hard part | The struggle is the most relatable for students who feel stuck or behind |
+| Project link | Opens in a new tab (`target="_blank"` with `rel="noopener noreferrer"`), so the roadmap stays open |
+| Stage label | Shown as a quiet tag, so students know they may be seeing an early version, not only polished work |
+| Missing fields | Any field that is `null` is skipped. Never render a blank or an empty label |
+| Accessibility | Real buttons with `aria-expanded` and `aria-controls`; focus returns to the toggled item after re-render, the same as the step cards |
+| Styling (suggested default, not yet confirmed) | Same navy, gold, and chip-tint palette. Nested items lighter than the step cards so they don't compete |
+
+## Build prompt changes (when built)
+Changes to make in `Journey_Roadmap_Build_Prompt.md` and `journey-data.js`:
+- **Data file:** replace the `exampleWork` field on each step with `caseStudies: []`, using the data shape above, and update the field guide comment.
+- **Remove the old rule:** the `exampleWork !== null` "See an example" link in the expanded card is replaced by the case studies row.
+- **Add page behavior:** the collapsed "Students who did this step (N)" row, the stacked collapsed items, the open-item field order, null-field skipping, and the new-tab link.
+- **State:** add two variables, one for which step's case studies row is open (a step id or `null`) and one for which item is open (an item id or `null`). Reset both when the step card collapses or a different card opens.
+- **Content rules:** change "exampleWork stays null until consent" to "caseStudies stays empty until a student has given explicit consent."
+- **Acceptance checks to add:**
+  - A step with no case studies shows no row and no empty label.
+  - A step with case studies shows the row with the correct count.
+  - Opening the row shows collapsed items; opening one item closes any other.
+  - A case study with a `null` hard part or advice skips that section and shows no blank.
+  - The project link opens in a new tab and the roadmap stays open.
+  - Keyboard focus stays on the toggled item after it opens or closes.
+  - No student name appears unless the data file has it.
+
 ## Rules
 - **Consent first.** No work, name, photo, or story appears without a clear yes from that student. Keep the consent record outside the page (instructor-only), and honor a request to remove an example right away.
 - **Name control.** Use whatever the student approves: first name and initial, a first name only, or "A past student."
@@ -67,7 +100,8 @@ caseStudies: [
 | Privacy or sensitivity for justice-impacted students | Opt-in only, name control, never required |
 
 ## Open questions
-- Which steps get examples first (8, 9, 10, 13)?
+- Which steps get examples first? Candidates drafted so far: step 1 (early), step 9 (two hackathon projects), and step 13 (two capstones). Steps 8 and 10 have none yet.
+- Are the hackathon quiz and one of the capstones by the same student? (Both web addresses share a username, but the notes don't say.) If so, one consent conversation covers both.
 - How will consent be collected (a short form after each cohort's presentations)?
 - Do examples live in the data file, or in a separate file the instructor edits?
 - Should featured students be able to review their own case study before it goes live?

@@ -1,5 +1,5 @@
 // ============================================================
-// STUDENT JOURNEY ROADMAP — DATA LAYER (v2: adds roles + phases)
+// STUDENT JOURNEY ROADMAP — DATA LAYER (v2: adds roles + phases; case studies added)
 // 16 steps from first presentation to capstone.
 // Mirrors the Shark Tank Showcase pattern: one array of objects,
 // state variables, one render function.
@@ -11,6 +11,13 @@
 //                  so the page opens on "you are here". null means all cards closed.
 let currentStepId = 11;
 let expandedStepId = currentStepId;
+
+// NAVIGATION state for case studies (both start closed; reset them whenever the
+// step card collapses or a different card opens).
+//   caseStudiesOpenStepId = id of the step whose "Students who did this step" row is open, or null
+//   expandedCaseStudyId   = id of the one case study item that is open, or null
+let caseStudiesOpenStepId = null;
+let expandedCaseStudyId = null;
 
 // DATA: STEPS
 // Field guide:
@@ -24,8 +31,20 @@ let expandedStepId = currentStepId;
 //   roles        array    OPTIONAL. Roles that use this skill. Only on cards where the
 //                         link is honest. Empty array = render nothing (no empty label).
 //   subSteps     array    smaller milestones inside a big step (empty if none)
-//   exampleWork  string|null  path/link to opted-in past work. null until a student
-//                             has given explicit consent. Never add without consent.
+//   caseStudies  array    Past student work shown under "Students who did this step".
+//                         Empty array = render nothing (no row, no empty label).
+//                         Each item:
+//                           id           string   unique id
+//                           displayName  string   as the student approved, or "A past student"
+//                           stage        string   "early" | "mid" | "final" (shown as a quiet tag)
+//                           built        string   what they made, plain language
+//                           hardPart     string|null  leads when open; null = skip the section
+//                           advice       string|null  null = skip the section
+//                           link         string   finished project only, never the code
+//                           approved     boolean  CONSENT GATE. Render an item only when this is
+//                                                 true. Set true only after the student has agreed
+//                                                 to be featured and approved the wording.
+//                         The consent record itself is kept outside this file (instructor-only).
 const journeySteps = [
   {
     id: 1,
@@ -37,7 +56,19 @@ const journeySteps = [
     skills: ["Presenting", "Organizing ideas", "Slide design basics"],
     roles: [],
     subSteps: [],
-    exampleWork: null
+    caseStudies: [
+      {
+        // Cohort 6, Week 2. Not yet approved. hardPart and advice are not in the notes: ask him.
+        id: "slides-cohort6-octopus",
+        displayName: "A past student",   // change to "Raymond M." only if he approves his name
+        stage: "early",
+        built: "Turned a simple slide deck about octopuses into a mini-documentary, with water-themed audio, polished narration, and AI-assisted research. He also spent time teaching fellow students.",
+        hardPart: null,                   // TODO: "What was the hardest part?"
+        advice: null,                     // TODO: "What would you tell a student making their first presentation?"
+        link: "https://docs.google.com/videos/d/1TcxXS0WE_pwkM0o5F8KbCM1KLZqFpPmnjUYvFI7VsDw/play",  // check the sharing setting
+        approved: false
+      }
+    ]
   },
   {
     id: 2,
@@ -49,7 +80,7 @@ const journeySteps = [
     skills: ["Pitching", "Problem and customer thinking", "Public speaking"],
     roles: ["Entrepreneur"],
     subSteps: [],
-    exampleWork: null
+    caseStudies: []
   },
   {
     id: 3,
@@ -61,7 +92,7 @@ const journeySteps = [
     skills: ["Working with AI assistants", "Prompting"],
     roles: [],
     subSteps: [],
-    exampleWork: null
+    caseStudies: []
   },
   {
     id: 4,
@@ -73,7 +104,7 @@ const journeySteps = [
     skills: ["AI-assisted coding", "Reading generated code"],
     roles: [],
     subSteps: [],
-    exampleWork: null
+    caseStudies: []
   },
   {
     id: 5,
@@ -85,7 +116,7 @@ const journeySteps = [
     skills: ["AI literacy", "Critical evaluation"],
     roles: [],
     subSteps: [],
-    exampleWork: null
+    caseStudies: []
   },
   {
     id: 6,
@@ -97,7 +128,7 @@ const journeySteps = [
     skills: ["AI image generation", "Writing image prompts", "Comparing and choosing options"],
     roles: ["Content Creator"],
     subSteps: [],
-    exampleWork: null
+    caseStudies: []
   },
   {
     id: 7,
@@ -109,7 +140,7 @@ const journeySteps = [
     skills: ["Canva basics", "Logo refinement", "Choosing brand colors"],
     roles: ["Content Creator"],
     subSteps: [],
-    exampleWork: null
+    caseStudies: []
   },
   {
     id: 8,
@@ -121,7 +152,7 @@ const journeySteps = [
     skills: ["HTML", "CSS", "Publishing a site"],
     roles: [],
     subSteps: [],
-    exampleWork: null
+    caseStudies: []
   },
   {
     id: 9,
@@ -133,7 +164,7 @@ const journeySteps = [
     skills: ["Page layout", "Responsive CSS", "Writing for the web"],
     roles: ["Content Creator", "Freelance Site Builder"],
     subSteps: [],
-    exampleWork: null
+    caseStudies: []
   },
   {
     id: 10,
@@ -145,7 +176,7 @@ const journeySteps = [
     skills: ["Multi-page navigation", "Form handling", "Input validation", "JavaScript events"],
     roles: ["Digital Marketing Assistant", "QA Tester (entry-level)"],
     subSteps: [],
-    exampleWork: null
+    caseStudies: []
   },
   {
     id: 11,
@@ -157,7 +188,32 @@ const journeySteps = [
     skills: ["Rapid prototyping", "Collaboration", "Demoing your work"],
     roles: ["Project Assistant / Coordinator"],
     subSteps: [],
-    exampleWork: null
+    caseStudies: [
+      {
+        // Not yet approved. hardPart and advice are not in the notes: ask her.
+        // The app's name and link point to her even with an anonymous display name.
+        id: "hackathon-cancan-calm-corner",
+        displayName: "A past student",   // change to "Candida C." only if she approves her name
+        stage: "mid",                     // based on step 11's place in the course; adjust if needed
+        built: "Built a mental-wellness app during the AI hackathon with 12 anxiety-soothing mini-apps, from guided breathing to a 'Brain Gym' that turns anxious thoughts into kinder ones. She made it installable on a phone as a PWA, and her nieces and nephews are already using it.",
+        hardPart: null,                   // TODO: "What was the hardest part?"
+        advice: null,                     // TODO: "What would you tell a student building their first app?"
+        link: "https://c34139087-cancan.github.io/Cancan-s-Calm-Corner/",
+        approved: false
+      },
+      {
+        // Not yet approved. Try the quiz first: the roasts are generated live and unpredictable.
+        // hardPart and advice are not in the notes: ask her.
+        id: "hackathon-vibe-check-roast",
+        displayName: "A past student",   // your notes don't name her
+        stage: "mid",                     // based on step 11's place in the course; adjust if needed
+        built: "Built 'Vibe Check: The Roast Edition,' an AI-powered personality quiz that roasts you based on your answers to unhinged questions. It uses HTML, CSS, JavaScript, Supabase, and the Claude API. She taught herself how to add AI to the project, like a chatbot, and pull back dynamic responses, without it being taught in class.",
+        hardPart: null,                   // TODO: "What was the hardest part of connecting the AI?"
+        advice: null,                     // TODO: "What would you tell a student who wants to add AI to their project?"
+        link: "https://paigebrown24.github.io/vibe-check-roast-edition/",
+        approved: false
+      }
+    ]
   },
   {
     id: 12,
@@ -186,7 +242,7 @@ const journeySteps = [
         note: "Let visitors do something that changes the data."
       }
     ],
-    exampleWork: null
+    caseStudies: []
   },
   {
     id: 13,
@@ -198,7 +254,7 @@ const journeySteps = [
     skills: ["Resume writing", "Describing your work"],
     roles: [],
     subSteps: [],
-    exampleWork: null
+    caseStudies: []
   },
   {
     id: 14,
@@ -210,7 +266,7 @@ const journeySteps = [
     skills: ["Professional branding", "Networking basics"],
     roles: [],
     subSteps: [],
-    exampleWork: null
+    caseStudies: []
   },
   {
     id: 15,
@@ -222,7 +278,35 @@ const journeySteps = [
     skills: ["Refining", "Testing", "Presenting your work"],
     roles: ["Junior Web Developer", "Project Assistant / Coordinator"],
     subSteps: [],
-    exampleWork: null
+    caseStudies: [
+      {
+        // Not yet approved. The site title shows her full name, so confirm how she wants to appear
+        // (this and her hackathon app should use the same name and one consent conversation).
+        // The hardPart is her own words, trimmed. The advice is drawn from her story, not a direct
+        // quote: ask her to approve or reword it. Link not opened by me: check it loads.
+        id: "capstone-cancan-gift-wrap",
+        displayName: "A past student",   // change to "Candida C." only if she approves
+        stage: "final",
+        built: "A fully deployed multi-page business website for Cancan's Corner Gift Wrapping, built with HTML, CSS, JavaScript, Supabase, and GitHub Pages. It includes inventory features, client sections, dropdown menus, improved password protection, and organized resources.",
+        hardPart: "I had lots of ideas for how it should look, but I had to learn to organize everything so it worked for users. I felt overwhelmed connecting pages, improving navigation, and keeping it from feeling cluttered. I slowed down and fixed one thing at a time, asked questions, took feedback from classmates and instructors, and used spreadsheets and color coding to think through the structure.",
+        advice: "Slow down and improve one thing at a time. Ask questions, accept feedback, and trust patience and small, steady progress.",
+        link: "https://c34139087-cancan.github.io/gift-wrap-website/index.html",
+        approved: false
+      },
+      {
+        // Not yet approved. The address contains what looks like her name, and it matches the hackathon
+        // quiz's username: confirm whether it's the same student. The hardPart is her own words, trimmed.
+        // The advice is drawn from her story: ask her to approve or reword it. Link not opened by me.
+        id: "capstone-clear-desk-solutions",
+        displayName: "A past student",   // your notes don't name her
+        stage: "final",
+        built: "A fully deployed multi-page website for Clear Desk Solutions, a virtual assistance business, built with HTML, CSS, JavaScript, Supabase, and GitHub Pages. It has a contact form and a discovery-call appointment setup that her clients use, connected to a database so she can keep track of them.",
+        hardPart: "The navigation on mobile, and the hamburger menu, gave me a run. I explained to Claude what was happening and what I wanted to happen, and it helped me fix my code, but it took a few tries. After what felt like 20 failed attempts, I finally got it.",
+        advice: "Explain clearly what's happening and what you want to happen, and keep trying. It can take many attempts.",
+        link: "https://paigebrown24.github.io/clear-desk-solutions/index.html",
+        approved: false
+      }
+    ]
   },
   {
     id: 16,
@@ -234,7 +318,7 @@ const journeySteps = [
     skills: ["AI fundamentals"],
     roles: [],
     subSteps: [],
-    exampleWork: null
+    caseStudies: []
   }
 ];
 
@@ -311,7 +395,9 @@ const rolesNote = "These are starting points, not guarantees. Entry-level roles 
 //   step.roles.length > 0     -> inside the expanded card, show "Roles that use this skill"
 //                                (omit the label entirely when the array is empty)
 //   step.subSteps.length > 0  -> show sub-milestones under the card
-//   step.exampleWork !== null -> show a "See an example" link
+//   step.caseStudies          -> keep only items where approved === true. If any remain, show a
+//                                collapsed "Students who did this step (N)" row in the expanded card
+//                                (N = the approved count). If none remain, show nothing.
 //   phase block               -> after the last step of each phase, show journeyPhases[i]:
 //                                "Where this leads", leadsTo text, roles, and "Paths" if any
 // ------------------------------------------------------------
