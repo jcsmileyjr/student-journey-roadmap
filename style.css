@@ -294,14 +294,25 @@ body {
   border: 1px solid var(--gray-line);
   border-radius: 0.5rem;
 }
-.case-studies-toggle { justify-content: space-between; font-weight: 600; }
+/* the row itself: a clear secondary button (tint, navy outline, no gold) */
+.case-studies-toggle {
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--chip-bg);
+  border: 2px solid var(--navy);
+  border-radius: 0.75rem;
+}
+.case-studies .case-studies-toggle .chevron { width: 0.6rem; height: 0.6rem; }
 .case-studies-toggle:hover,
 .case-study-toggle:hover { background: #DCE3EE; }
 .case-studies-toggle:focus-visible,
 .case-study-toggle:focus-visible,
 .case-study-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .case-studies-toggle .chevron,
-.case-study-toggle .chevron { margin-left: auto; width: 0.5rem; height: 0.5rem; }
+.case-study-toggle .chevron { margin-left: auto; width: 0.5rem; height: 0.5rem; flex: 0 0 auto; }
 .case-studies-toggle[aria-expanded="true"] .chevron,
 .case-study-toggle[aria-expanded="true"] .chevron { transform: rotate(-135deg); }
 

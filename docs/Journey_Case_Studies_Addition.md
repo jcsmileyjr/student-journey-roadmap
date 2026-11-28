@@ -55,7 +55,7 @@ Same page as the roadmap, no new routing. A student sees the example next to the
 | Decision | Choice |
 |---|---|
 | Placement | Inside the expanded step card, below the existing details |
-| Collapsed row | A quiet row reading "Students who did this step (N)". Shown only when the step has case studies |
+| Collapsed row | A clearly clickable full-width button inside the expanded card: light tint background, navy outline, navy semibold text, chevron, minimum 44px tall. No gold. The count on the step card header stays muted. |
 | Multiple examples | Stacked as small collapsed items, one open at a time |
 | Card indicator | A quiet text label ("1 example" / "N examples") on the right side of the step card header, shown only when the step has approved case studies, in every status and in both open and closed states. Plain text, not clickable |
 | Item, collapsed | Stage tag ("Early," "Mid," or "Final") plus the project title. No student name or byline is shown anywhere |
