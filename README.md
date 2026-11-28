@@ -36,13 +36,13 @@ All course text lives in `journey-data.js`: `journeySteps`, `journeyPhases`, and
 
 - If you add or renumber steps, update the step ids, each phase's `stepIds` range, `currentStepId`, and the icon map (`stepIcons`) in `script.js`.
 - Roles are starting points, not promises. Keep the wording honest.
-- Leave `exampleWork` as `null` until a student has given explicit consent.
+- Case studies show only when `approved` is `true`. Set it to `true` only after the student has given explicit consent and approved the wording. Keep the consent record outside the page.
 
 ## How the code is organized
 
 | File | Role |
 |---|---|
-| `journey-data.js` | Data and state: steps, phases, `currentStepId`, `expandedStepId` |
+| `journey-data.js` | Data and state: steps, phases, case studies, `currentStepId`, `expandedStepId`, `caseStudiesOpenStepId`, `expandedCaseStudyId` |
 | `script.js` | `renderJourney()`, click handling, step picker, motion, keyboard navigation |
 | `style.css` | Mobile-first single-column layout, status styles, motion |
 | `index.html` | Page shell |
